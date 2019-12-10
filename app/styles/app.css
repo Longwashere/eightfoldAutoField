@@ -1,0 +1,55 @@
+:root{
+  --grey: #EEEEEE;
+  --lightblue: #D9E7F2;
+  --rounded-radius: 25px
+}
+
+ul {
+  list-style-type: none;
+}
+
+input:focus{
+  outline: none;
+}
+
+.movie-title-input{
+  border: none;
+}
+
+.movie-finder-text{
+  padding: 2px 5px;
+  border-radius: var(--rounded-radius);
+  border: 2px solid var(--grey);
+}
+
+
+.pill {
+  display: inline-block;
+  background: var(--grey);
+  padding: 0 12px;
+  border-radius: var(--rounded-radius);
+  font-size: 12px;
+}
+
+.search-results {
+  padding: 5px;
+  border-radius: 5px;
+  border: 2px solid var(--grey);
+}
+
+.pill-button {
+  margin-left: 5px;
+}
+
+.app-container {
+  width: 550px;
+  height: 100%;
+}
+
+.movie-title {
+  padding: 5px
+}
+
+li.movie-title:hover {
+  background:var(--lightblue);
+}

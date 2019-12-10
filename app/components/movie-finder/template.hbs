@@ -1,0 +1,16 @@
+<div class="movie-finder-text">
+  {{#each selectedMovies as |title|}}
+    <Components::Pill @title={{title}} @removePill={{action "removePill" title}}/>
+  {{/each}}
+  {{#if this.showInput}}
+    <Input placeholder="Enter a movie title!" class="movie-title-input" type="text" onKeyUp={{action "type"}}
+           @value={{this.text}}/>
+  {{/if}}
+</div>
+{{#if this.showResult}}
+  <ul class="search-results">
+    {{#each searchResults as |movie index|}}
+      <MovieFinder::MovieTitle @model={{movie}} onclick={{action "offClick" }} tabindex={{index}} onclick={{action "selectMovie" movie.Title}}/>
+    {{/each}}
+  </ul>
+{{/if}}
