@@ -19,11 +19,13 @@ export default Component.extend({
     return this.selectedMovies.length < 5;
   }),
 
-  showApiError: false,
+  showApiError: computed('searchResults.[]', 'searchResults', 'text', function () {
+    return this.searchResults && this.searchResults.length < 1 && this.text.length > 0 ;
+  }),
 
   //flag to disable input field when 5 movies is already selected
-  showResult: computed('searchResults.[]', function () {
-    return this.searchResults.length > 0;
+  showResult: computed('searchResults.[]', 'text', function () {
+    return this.searchResults.length > 0 && this.text.length > 0;
   }),
 
   init() {
@@ -80,13 +82,10 @@ export default Component.extend({
       */
       this.store.findRecord('search-result', this.text).then(results => {
         let searchResults;
-        if (results.movies) {
+        if (results.movies && results.movies.length ) {
           searchResults = results.movies;
-          this.set('showApiError', false);
-
         } else {
           searchResults = [];
-          this.set('showApiError', true);
         }
         this.set('searchResults', searchResults);
       });
