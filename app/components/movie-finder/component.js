@@ -35,7 +35,7 @@ export default Component.extend({
   Closure functions to be pass down to child components for eventListeners
   */
   actions: {
-    offClick(e) {
+    offClick() {
       this.set('searchResults', []);
     },
 
