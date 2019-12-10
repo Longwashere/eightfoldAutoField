@@ -1,7 +1,7 @@
 import JSONAPISerializer from '@ember-data/serializer/json-api';
 
 export default JSONAPISerializer.extend({
-  normalizeResponse(store, primaryModelClass, payload, id, requestType) {
+  normalizeResponse(store, primaryModelClass, payload, id) {
     let data =  {
       type: 'search-result',
       id:id,

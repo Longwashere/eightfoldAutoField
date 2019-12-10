@@ -19,6 +19,8 @@ export default Component.extend({
     return this.selectedMovies.length < 5;
   }),
 
+  showApiError: false,
+
   //flag to disable input field when 5 movies is already selected
   showResult: computed('searchResults.[]', function () {
     return this.searchResults.length > 0;
@@ -32,7 +34,7 @@ export default Component.extend({
 
   didInsertElement() {
     this.onClick = (e) => {
-      if( e.target.toString() === "[object HTMLHtmlElement]") {
+      if (e.target.toString() === "[object HTMLHtmlElement]") {
         this.resetResult();
       }
     }
@@ -77,7 +79,15 @@ export default Component.extend({
       searches of that keyword will not invoke another api call saving us some resource
       */
       this.store.findRecord('search-result', this.text).then(results => {
-        let searchResults = results.movies ? results.movies : [];
+        let searchResults;
+        if (results.movies) {
+          searchResults = results.movies;
+          this.set('showApiError', false);
+
+        } else {
+          searchResults = [];
+          this.set('showApiError', true);
+        }
         this.set('searchResults', searchResults);
       });
     }

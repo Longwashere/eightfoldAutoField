@@ -10,7 +10,12 @@
 {{#if this.showResult}}
   <ul class="search-results">
     {{#each searchResults as |movie index|}}
-      <MovieFinder::MovieTitle @model={{movie}} onclick={{action "offClick" }} tabindex={{index}} onclick={{action "selectMovie" movie.Title}}/>
+      <MovieFinder::MovieTitle @model={{movie}} tabindex={{index}} onclick={{action
+              "selectMovie" movie.Title}}/>
     {{/each}}
   </ul>
+{{/if}}
+
+{{#if this.showApiError}}
+  Too many results in api call please enter more characters
 {{/if}}
