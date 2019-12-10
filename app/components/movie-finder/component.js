@@ -30,13 +30,30 @@ export default Component.extend({
     this._super(...arguments);
   },
 
+  didInsertElement() {
+    this.onClick = (e) => {
+      if( e.target.toString() === "[object HTMLHtmlElement]") {
+        this.resetResult();
+      }
+    }
+    document.addEventListener('click', this.onClick);
+  },
+
+  resetResult() {
+    this.set('searchResults', []);
+  },
+
+  willRemoveElement() {
+    document.removeEventListener('click', this.onClick);
+  },
+
 
   /*
   Closure functions to be pass down to child components for eventListeners
   */
   actions: {
     offClick() {
-      this.set('searchResults', []);
+      this.resetResult();
     },
 
     //remove pill function to be pass down into child pill component to be invoked.
@@ -48,13 +65,13 @@ export default Component.extend({
     selectMovie(title) {
       if (this.selectedMovies.length < 5) {
         this.selectedMovies.pushObject(title);
-        this.set('searchResults', []);
+        this.resetResult();
         this.set('text', '')
       }
     },
 
     //Function to call API and event is binded to input field's keyUp eventListener.
-    type(e) {
+    type() {
       /*
       Pros of using ember data store is that a previously typed id "ex: inception" will be stored into a search-result model so future
       searches of that keyword will not invoke another api call saving us some resource
